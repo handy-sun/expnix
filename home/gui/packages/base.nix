@@ -19,9 +19,13 @@ let
     buildInputs = (old.buildInputs or [ ]) ++ [
       pkgs.onnxruntime
       pkgs.onnxruntime.dev
+      pkgs.oniguruma
     ];
+    ## 0.2.5 moves the real binary to $out/lib/mark-shot/mark-shot during its
+    ## own postInstall, so wrapping $out/bin/mark-shot afterwards fails; add the
+    ## OCR environment to the relocated binary instead.
     postInstall = (old.postInstall or "") + ''
-      wrapProgram $out/bin/mark-shot \
+      wrapProgram "$out/lib/mark-shot/mark-shot" \
         --set QT_QPA_PLATFORMTHEME generic \
         --prefix PATH : ${markShotOcrPython}/bin \
         --set MARK_SHOT_OCR_PYTHON ${markShotOcrPython}/bin/python
