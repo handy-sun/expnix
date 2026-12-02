@@ -261,10 +261,21 @@ let
       user = username;
       addresses = {
         lan = {
-          ipv4 = "192.168.48.71";
+          ipv4 = "192.168.10.162";
         };
         zt = {
           ipv4 = "10.144.8.71";
+        };
+      };
+      resolveCanonicalNameWithDns = true;
+      useCanonicalName = true;
+    };
+
+    tc4600 = {
+      user = username;
+      addresses = {
+        lan = {
+          ipv4 = "10.245.142.204";
         };
       };
       resolveCanonicalNameWithDns = true;
