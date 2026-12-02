@@ -521,11 +521,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1793771886,
-        "narHash": "sha256-37ILLVcEHhlZCHvHlMNNy4MC3lfG3qz/7Okh2reO0MQ=",
+        "lastModified": 1795785121,
+        "narHash": "sha256-CMDNCj3eTPfZZ4Ucgh82PHyV//eH8CLkFOix4wfYhd4=",
         "owner": "handy-sun",
         "repo": "dotzsh",
-        "rev": "a35e28478b57b64751ebc058377aa117b17b7b04",
+        "rev": "e2c79cd86bdf3b98dbe588ab458ac41bd4a459c2",
         "type": "github"
       },
       "original": {
