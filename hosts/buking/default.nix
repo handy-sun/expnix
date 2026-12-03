@@ -66,9 +66,13 @@
 
   services = {
     fprintd.enable = true;
+    ## pam_fprintd sits before pam_unix and owns the PAM conversation, so ly's password is dropped.
+    fprintd.enablePam = false;
     fwupd.enable = true;
     xserver.enable = true;
   };
+
+  security.pam.services.swaylock.fprintAuth = true;
 
   services.openssh = {
     enable = true;
