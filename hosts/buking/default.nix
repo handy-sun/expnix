@@ -72,6 +72,11 @@
     xserver.enable = true;
   };
 
+  ## oo7 replaces gnome-keyring, which the niri module enables and pins the Secret portal to.
+  services.gnome.gnome-keyring.enable = false;
+  services.oo7.enable = true;
+  xdg.portal.config.niri."org.freedesktop.impl.portal.Secret" = lib.mkForce "oo7-portal";
+
   security.pam.services.swaylock.fprintAuth = true;
 
   services.openssh = {
