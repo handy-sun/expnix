@@ -15,7 +15,6 @@ Packages:
   helium                 packages/helium.nix
   zcode                  packages/zcode.nix
   misterdownloadmanager  packages/misterdownloadmanager.nix
-  honk-core              modules/honk/package.nix
   bibata-rainbow-modern  packages/bibata-rainbow-modern.nix
 
   With no PACKAGE given, all of them are checked. Hashes are refreshed even
@@ -30,12 +29,12 @@ Options:
 
 Examples:
   update-pkgs.sh --dry-run
-  update-pkgs.sh --no-commit honk-core
+  update-pkgs.sh --no-commit misterdownloadmanager
   update-pkgs.sh --build
 EOF
 }
 
-ALL_PKGS=(helium zcode misterdownloadmanager honk-core bibata-rainbow-modern)
+ALL_PKGS=(helium zcode misterdownloadmanager bibata-rainbow-modern)
 
 # fetchzip hashes the unpacked, root-stripped tree, so it cannot be prefetched
 # from the URL. Substitute this, let the build fail, and read the real hash back
@@ -56,7 +55,6 @@ pkg_file() {
     helium) echo packages/helium.nix ;;
     zcode) echo packages/zcode.nix ;;
     misterdownloadmanager) echo packages/misterdownloadmanager.nix ;;
-    honk-core) echo modules/honk/package.nix ;;
     bibata-rainbow-modern) echo packages/bibata-rainbow-modern.nix ;;
     *) die "unknown package: $1" ;;
   esac
@@ -74,8 +72,6 @@ pkg_latest_version() {
   case $1 in
     helium) gh_latest_tag imputnet/helium-linux ;;
     bibata-rainbow-modern) gh_latest_tag ful1e5/Bibata_Cursor_Rainbow ;;
-    # Every honk release is flagged as a prerelease, so /releases/latest 404s.
-    honk-core) gh_newest_tag daeuniverse/honk ;;
     zcode) zcode_latest_version ;;
     misterdownloadmanager) gh_latest_tag anefzaoui/misterdownloadmanager ;;
   esac
@@ -94,10 +90,6 @@ pkg_assets() {
       ;;
     misterdownloadmanager)
       printf 'single\thttps://github.com/anefzaoui/misterdownloadmanager/releases/download/v%s/MisterDownloadManager-%s-linux-x86_64.AppImage\n' "$v" "$v"
-      ;;
-    honk-core)
-      printf 'x86_64-linux\thttps://github.com/daeuniverse/honk/releases/download/v%s/honk-core-v%s-x86_64-unknown-linux-musl-full.tar.gz\n' "$v" "$v"
-      printf 'aarch64-linux\thttps://github.com/daeuniverse/honk/releases/download/v%s/honk-core-v%s-aarch64-unknown-linux-musl-full.tar.gz\n' "$v" "$v"
       ;;
     bibata-rainbow-modern)
       printf 'single\thttps://github.com/ful1e5/Bibata_Cursor_Rainbow/releases/download/v%s/Bibata-Rainbow-Modern.tar.gz\n' "$v"
@@ -136,13 +128,6 @@ gh_latest_tag() {
   gh_json "repos/$1/releases/latest" | jq -er '.tag_name' | sed 's/^v//'
 }
 
-# Skip rolling builds such as honk's "debug" tag, which has no versioned assets.
-gh_newest_tag() {
-  gh_json "repos/$1/releases?per_page=20" \
-    | jq -er '[.[] | select((.draft | not) and (.tag_name | test("^v[0-9]")))][0].tag_name' \
-    | sed 's/^v//'
-}
-
 # The CDN exposes no manifest and its bucket listing is forbidden, but the
 # download page embeds the AppImage names. Older releases are listed too, so
 # take the highest version rather than the first match.
@@ -176,7 +161,7 @@ set_hash() {
   if [[ $slot == single ]]; then
     sed_i "s|hash = \"[^\"]*\"|hash = \"$hash\"|" "$file"
   else
-    # Confine the substitution to the matching arch block so the two honk-core
+    # Confine the substitution to the matching arch block so the per-arch
     # hashes cannot end up swapped.
     sed_i "/$slot = {/,/};/ s|hash = \"[^\"]*\"|hash = \"$hash\"|" "$file"
   fi
