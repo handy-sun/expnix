@@ -14,6 +14,7 @@ Usage:
 Packages:
   helium                 packages/helium.nix
   zcode                  packages/zcode.nix
+  misterdownloadmanager  packages/misterdownloadmanager.nix
   honk-core              modules/honk/package.nix
   bibata-rainbow-modern  packages/bibata-rainbow-modern.nix
 
@@ -34,7 +35,7 @@ Examples:
 EOF
 }
 
-ALL_PKGS=(helium zcode honk-core bibata-rainbow-modern)
+ALL_PKGS=(helium zcode misterdownloadmanager honk-core bibata-rainbow-modern)
 
 # fetchzip hashes the unpacked, root-stripped tree, so it cannot be prefetched
 # from the URL. Substitute this, let the build fail, and read the real hash back
@@ -54,6 +55,7 @@ pkg_file() {
   case $1 in
     helium) echo packages/helium.nix ;;
     zcode) echo packages/zcode.nix ;;
+    misterdownloadmanager) echo packages/misterdownloadmanager.nix ;;
     honk-core) echo modules/honk/package.nix ;;
     bibata-rainbow-modern) echo packages/bibata-rainbow-modern.nix ;;
     *) die "unknown package: $1" ;;
@@ -75,6 +77,7 @@ pkg_latest_version() {
     # Every honk release is flagged as a prerelease, so /releases/latest 404s.
     honk-core) gh_newest_tag daeuniverse/honk ;;
     zcode) zcode_latest_version ;;
+    misterdownloadmanager) gh_latest_tag anefzaoui/misterdownloadmanager ;;
   esac
 }
 
@@ -88,6 +91,9 @@ pkg_assets() {
       ;;
     zcode)
       printf 'single\thttps://cdn-zcode.z.ai/zcode/electron/releases/%s/linux-x64/ZCode-%s-linux-x64.AppImage\n' "$v" "$v"
+      ;;
+    misterdownloadmanager)
+      printf 'single\thttps://github.com/anefzaoui/misterdownloadmanager/releases/download/v%s/MisterDownloadManager-%s-linux-x86_64.AppImage\n' "$v" "$v"
       ;;
     honk-core)
       printf 'x86_64-linux\thttps://github.com/daeuniverse/honk/releases/download/v%s/honk-core-v%s-x86_64-unknown-linux-musl-full.tar.gz\n' "$v" "$v"
