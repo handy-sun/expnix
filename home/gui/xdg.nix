@@ -118,14 +118,15 @@ in
     };
 
     ## The stock nvim.desktop sets Terminal=true, which neither gio nor KIO can
-    ## resolve here (no xdg-terminal-exec, no konsole). Launch nvim inside
-    ## wezterm explicitly so every opener (Dolphin, gio, portals) works.
+    ## resolve here (no xdg-terminal-exec, no TerminalApplication in kdeglobals).
+    ## Launch nvim inside kitty explicitly so every opener (Dolphin, gio,
+    ## portals) works.
     desktopEntries = lib.mkIf isLinuxDe {
       nvim = {
         name = "Neovim";
         genericName = "Text Editor";
         comment = "Edit text and code files";
-        exec = "${lib.getExe pkgs.wezterm} start -- nvim %F";
+        exec = "${lib.getExe pkgs.kitty} nvim %F";
         icon = "nvim";
         terminal = false;
         categories = [
