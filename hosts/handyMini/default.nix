@@ -14,6 +14,7 @@ in
     lib.map myutils.relativeToRoot [
       "machines/darwin-base.nix"
       "overlays/darwin-lld.nix"
+      "overlays/darwin-codesign.nix"
       "modules/caddy-webdav"
       "modules/sing-box/darwin.nix"
     ]
