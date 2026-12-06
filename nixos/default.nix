@@ -32,6 +32,10 @@ in
       ## For Linux
       SYSTEMD_PAGER = "nvim";
       SYSTEMD_EDITOR = "nvim";
+      ## libX11 caches compiled XIM compose tables in $HOME/.compose-cache.
+      ## Point that at XDG cache so X11 apps stop dropping a dot-directory
+      ## into the home directory.
+      XCOMPOSECACHE = "${homeDir}/.cache/libx11/compose";
     };
 
     systemPackages =
