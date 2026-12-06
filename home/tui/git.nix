@@ -11,6 +11,28 @@ let
   lazygitConfigToml = lib.escapeShellArg (config.xdg.configHome + "/lazygit/config.toml");
   backupFileExt = "$(date \"+%m%d-%H%M%S\").bak";
   nvimPath = lib.getExe pkgs.neovim;
+
+  lazygitNewDirBash = ''
+    function lg() {
+      local newdir="''${XDG_RUNTIME_DIR:-/tmp}/lazygit-newdir"
+      export LAZYGIT_NEW_DIR_FILE="$newdir"
+      command lazygit "$@"
+      if [ -f "$newdir" ]; then
+        cd "$(cat "$newdir")"
+        rm -f "$newdir"
+      fi
+    }
+  '';
+  lazygitNewDirFish = ''
+    function lg
+      set -gx LAZYGIT_NEW_DIR_FILE (set -q XDG_RUNTIME_DIR; and echo $XDG_RUNTIME_DIR; or echo /tmp)/lazygit-newdir
+      command lazygit $argv
+      if test -f $LAZYGIT_NEW_DIR_FILE
+        cd (cat $LAZYGIT_NEW_DIR_FILE)
+        rm -f $LAZYGIT_NEW_DIR_FILE
+      end
+    end
+  '';
 in
 {
   ## `~/.gitconfig` should not exist!
@@ -132,4 +154,8 @@ in
       git.autoFetch = false;
     };
   };
+
+  programs.bash.initExtra = lib.mkAfter lazygitNewDirBash;
+  programs.zsh.initContent = lib.mkAfter lazygitNewDirBash;
+  programs.fish.functions.lg = lib.mkForce lazygitNewDirFish;
 }
