@@ -42,6 +42,8 @@ awk -v token="$(<"${TOKEN_TMP}")" '
 ' "${NIX_CONF}" > "${NIX_CONF_TMP}"
 install -m 600 "${NIX_CONF_TMP}" "${NIX_CONF}"
 
+curl -sSfL https://github.com/HalFrgrd/flyline/releases/latest/download/install.sh | FLYLINE_VERSION=skip bash
+
 vim +PlugInstall +qall
 
 nvim --headless -c "lua require('user.bootstrap')()"

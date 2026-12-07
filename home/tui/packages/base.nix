@@ -100,6 +100,7 @@
       nixd # zed's Nix extension (0.1.5) looks for nixd, not nil
       nixfmt-rs
       nix-output-monitor
+      rom
       system-manager
 
       ## benchmarking
