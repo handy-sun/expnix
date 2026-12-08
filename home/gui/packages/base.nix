@@ -80,6 +80,7 @@ lib.mkIf profileLevel.guiBase {
       rayburst
       markShot
       netcattyPkg
+      inputs.strata.packages.${archSystem}.default
     ]
     ++ lib.optionals isDarwin [ utm ];
 }

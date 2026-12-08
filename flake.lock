@@ -768,6 +768,22 @@
     },
     "nixpkgs_5": {
       "locked": {
+        "lastModified": 1795761588,
+        "narHash": "sha256-lyvlcjA/bJySrgwKiEoIYFNkDJM6aOck6/9gGRm9He4=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "78cc855faf4382e44b781c23bf9f456b924ef0e2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_6": {
+      "locked": {
         "lastModified": 1782847189,
         "narHash": "sha256-twXPFqFsrrY5r28Zh7Homgcp2gUMBgQ6WDS98Q/3xFI=",
         "owner": "NixOS",
@@ -848,6 +864,7 @@
         "sbtpl": "sbtpl",
         "skills-catalog": "skills-catalog",
         "sops-nix": "sops-nix",
+        "strata": "strata",
         "system-manager": "system-manager",
         "vocotype": "vocotype"
       }
@@ -967,6 +984,24 @@
         "type": "github"
       }
     },
+    "strata": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_5"
+      },
+      "locked": {
+        "lastModified": 1796622802,
+        "narHash": "sha256-HxgMwGiIn9i6K8vd/O6UPRMdnpGB3Yz3hgcGwIE1ixc=",
+        "owner": "lgse",
+        "repo": "strata",
+        "rev": "7809a3e95207aa275d216f9e9dff24eb2bc43bd6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "lgse",
+        "repo": "strata",
+        "type": "github"
+      }
+    },
     "system-manager": {
       "inputs": {
         "flake-compat": "flake-compat_2",
@@ -1081,7 +1116,7 @@
     },
     "vocotype": {
       "inputs": {
-        "nixpkgs": "nixpkgs_5"
+        "nixpkgs": "nixpkgs_6"
       },
       "locked": {
         "lastModified": 1787062804,
