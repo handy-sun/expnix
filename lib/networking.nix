@@ -124,8 +124,8 @@ let
       addressBlocks = foldl' (
         acc: addressName:
         let
-          address = host.addresses.${addressName};
           names = addressNamesFor name addressName address;
+          address = host.addresses.${addressName};
         in
         acc // genAttrs names (_: sshCommon host (addressTarget address))
       ) { } (addressAttrNames host);
@@ -261,7 +261,7 @@ let
       user = username;
       addresses = {
         lan = {
-          ipv4 = "192.168.10.162";
+          ipv4 = "192.168.77.62";
         };
         zt = {
           ipv4 = "10.144.8.71";

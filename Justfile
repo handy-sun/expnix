@@ -71,14 +71,18 @@ skills-list:
 # Check the skills-nix child flake (builds the bundle)
 [group('skills')]
 skills-check:
-  nix flake check ./skills-nix
+  #!/usr/bin/env bash
+  set -euo pipefail
+  nix flake check ./skills-nix --log-format internal-json 2>&1 | rom
 
 # Update the skill inputs in both locks (root and skills-nix)
 [group('skills')]
 skills-update:
+  #!/usr/bin/env bash
+  set -euo pipefail
   nix flake update skills-catalog/agent-skills skills-catalog/addyosmani-skills skills-catalog/browser-act-skills skills-catalog/taysi-tsuki skills-catalog/handy-skills
-  cd skills-nix && nix flake update
-  nix flake check ./skills-nix
+  ( cd skills-nix && nix flake update )
+  nix flake check ./skills-nix --log-format internal-json 2>&1 | rom
 
 [group('nix')]
 query-all pkgname:
