@@ -15,17 +15,19 @@ let
   lazygitNewDirBash = ''
     function lg() {
       local newdir="''${XDG_RUNTIME_DIR:-/tmp}/lazygit-newdir"
-      export LAZYGIT_NEW_DIR_FILE="$newdir"
-      command lazygit "$@"
+      LAZYGIT_NEW_DIR_FILE="$newdir" command lazygit "$@"
       if [ -f "$newdir" ]; then
         cd "$(cat "$newdir")"
         rm -f "$newdir"
       fi
     }
+    ## Shells started before this wrapper kept the old path exported, and every
+    ## plain `lazygit` in them (or in a child shell) wrote it back out.
+    unset LAZYGIT_NEW_DIR_FILE
   '';
   lazygitNewDirFish = ''
     function lg
-      set -gx LAZYGIT_NEW_DIR_FILE (set -q XDG_RUNTIME_DIR; and echo $XDG_RUNTIME_DIR; or echo /tmp)/lazygit-newdir
+      set -lx LAZYGIT_NEW_DIR_FILE (set -q XDG_RUNTIME_DIR; and echo $XDG_RUNTIME_DIR; or echo /tmp)/lazygit-newdir
       command lazygit $argv
       if test -f $LAZYGIT_NEW_DIR_FILE
         cd (cat $LAZYGIT_NEW_DIR_FILE)
