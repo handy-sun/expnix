@@ -6,10 +6,10 @@
 
 let
   pname = "misterdownloadmanager";
-  version = "0.5.2";
+  version = "0.6.0";
   src = fetchurl {
     url = "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v${version}/MisterDownloadManager-${version}-linux-x86_64.AppImage";
-    hash = "sha256-cLytlne3VN//0RjOoenwvLS38o+PcL0xKPvBs61qdPQ=";
+    hash = "sha256-SIJHleXHPtejM5BRs9p0LIvnUfquF2yiTCRVolgF9p0=";
   };
   appimageContents = appimageTools.extract {
     inherit pname version src;
