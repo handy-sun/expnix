@@ -167,6 +167,10 @@
 
       # animation = "colormix"; # "doom", "matrix", "colormix"
       animation_timeout_sec = 300; # 5 minutes
+      ## This nixpkgs revision writes x_vt to config.ini but still reads
+      ## finalConfig.tty for TTYPath. ly 1.5 ignores the old key, so keep it
+      ## defined until the module switches TTYPath to x_vt.
+      tty = 1;
     };
   };
   ## Fix `graphical-session.target` too early issue.
