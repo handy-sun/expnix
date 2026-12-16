@@ -31,6 +31,16 @@ let
       }
     ''}
 
+    // Chromium/Helium extension popups (for example Bitwarden's Add login)
+    // are separate toplevel windows with app-id chrome-<extension-id>-<profile>.
+    // Niri tiles them as a full-height column by default; keep them floating
+    // like the browser popup they are.
+    window-rule {
+        match app-id=r#"^chrome-[a-p]{32}-"#
+        open-floating true
+        default-floating-position x=12 y=12 relative-to="top-right"
+    }
+
     cursor {
         xcursor-theme "${cursorThemeName}"
         xcursor-size ${toString cursorSize}
