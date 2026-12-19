@@ -3,11 +3,11 @@
     "addyosmani-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1794630835,
-        "narHash": "sha256-SZchINcyIB46aT5JYLAv2fW2DoChCHQsckq51kUNoEw=",
+        "lastModified": 1796276778,
+        "narHash": "sha256-AjTH0d/+BcRkmM1Ltzxl8XqJ98ZxBSl5RF6TbUrpgPA=",
         "owner": "addyosmani",
         "repo": "agent-skills",
-        "rev": "39b723ceebf81474d0557c1fecd01eddab585563",
+        "rev": "57d90c8b288b6d87787e6451f24af6e095ef4488",
         "type": "github"
       },
       "original": {
@@ -24,11 +24,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794456227,
-        "narHash": "sha256-qu7S1arVl+Q6H/yZhJ2VdeDY/kBxY8mK8m6U49M0alk=",
+        "lastModified": 1795905462,
+        "narHash": "sha256-oclABsy5ng/iVA4OHtdxQVVN2ooVNBniWINnybJDJd4=",
         "owner": "Kyure-A",
         "repo": "agent-skills-nix",
-        "rev": "93a02cb60eda167de8c5baa085e4a2bcfc71b885",
+        "rev": "6286dc27cb0dc3eb8eb3eea50d750efd54bdfc07",
         "type": "github"
       },
       "original": {
@@ -1072,11 +1072,11 @@
     "taysi-tsuki": {
       "flake": false,
       "locked": {
-        "lastModified": 1794597128,
-        "narHash": "sha256-2bESpkwSia7UKAcoCNAKQ6Gbnfz2cxfVFhTIr3cTkl8=",
+        "lastModified": 1797541427,
+        "narHash": "sha256-xbWGBbifBA2Nb4Nfcv+rAVijxuTecjlWB2tszf41it0=",
         "owner": "MidAutumnMoon",
         "repo": "TaysiTsuki",
-        "rev": "7d34eefb48ebe323ef0836e64f16cdb1a24fd7fe",
+        "rev": "b3495fbbbbe0ee0839388647a3f855ab06c49379",
         "type": "github"
       },
       "original": {

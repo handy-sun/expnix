@@ -82,9 +82,7 @@
       ## browser-act/skills
       "browser-act"
       ## TaysiTsuki (home/agents/skills)
-      "challenge-architecture"
       "chinese-prose-lint"
-      "code-cultivation"
       "handoff"
       "humanizer"
       "naming-and-magic-literals"
