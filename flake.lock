@@ -482,11 +482,11 @@
     "my-dotfiles": {
       "flake": false,
       "locked": {
-        "lastModified": 1795583749,
-        "narHash": "sha256-33GDGS8fQfN2krD0oEQCmDSV1oYWnLzaKhKF5IHH0ws=",
+        "lastModified": 1797817281,
+        "narHash": "sha256-afY/pV2U8ycopjrYhmHuK1vyaXarHXjGngxzzFcWCxc=",
         "owner": "handy-sun",
         "repo": "dotfiles",
-        "rev": "a8f024a43505b099b71f492ca561a882327880e6",
+        "rev": "55a16abbe306357bb7241feb336d5638434b0924",
         "type": "github"
       },
       "original": {
@@ -521,11 +521,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796981981,
-        "narHash": "sha256-G+/VoD2vTd1MS0fFx3moUJZ9S6eRF8iSKU5AIGx+qq0=",
+        "lastModified": 1797820043,
+        "narHash": "sha256-G/Uhe/sV5MfyzRXsrGa2FNz9QAFCuKM8w27dYHBILtU=",
         "owner": "handy-sun",
         "repo": "dotzsh",
-        "rev": "4c214151c2b32a40035ac2a8c83bda4c54913a98",
+        "rev": "cfadcc79275aa8a78b8a552bc296d932a819d6bb",
         "type": "github"
       },
       "original": {
