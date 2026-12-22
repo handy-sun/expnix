@@ -47,6 +47,7 @@ let
     }
   '';
   niriCfgDir = inputs.my-dotfiles + "/.config/niri";
+  # umbrielCfgDir = inputs.my-dotfiles + "/.config/umbriel";
   niriWindowPicker = pkgs.writeShellApplication {
     name = "niri-window-picker";
     runtimeInputs = [
@@ -85,9 +86,10 @@ lib.mkIf (profileLevel.guiBase && isLinux) {
   xdg.configFile = {
     "niri/config.kdl".source = niriUserConfig;
     "niri/extra.kdl".source = niriCfgDir + "/extra.kdl";
+    # "umbriel/config.toml".source = umbrielCfgDir + "/config.toml";
   };
 
-  ## VNC for the niri session. wayvnc does its own password auth over TLS: PAM
+  ## VNC for the niri/umbriel sessions. wayvnc does its own password auth over TLS: PAM
   ## is unusable here because pam_unix's account phase needs root, which a user
   ## service does not have. The password and the self-signed pair are generated
   ## once on activation and live outside the store; read the password with
@@ -100,15 +102,24 @@ lib.mkIf (profileLevel.guiBase && isLinux) {
     Unit = {
       Description = "wayvnc VNC server";
       Documentation = [ "man:wayvnc(1)" ];
-      After = [ "niri.service" ];
-      PartOf = [ "niri.service" ];
+      After = [
+        "niri.service"
+        "umbriel.service"
+      ];
+      PartOf = [
+        "niri.service"
+        "umbriel.service"
+      ];
     };
     Service = {
       ExecStart = "${lib.getExe pkgs.wayvnc}";
       Restart = "on-failure";
       RestartSec = 2;
     };
-    Install.WantedBy = [ "niri.service" ];
+    Install.WantedBy = [
+      "niri.service"
+      "umbriel.service"
+    ];
   };
 
   home.activation.wayvncConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''

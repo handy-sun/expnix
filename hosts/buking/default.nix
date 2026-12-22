@@ -16,6 +16,7 @@
       ]
       ++ lib.optionals profileLevel.guiBase [
         "modules/niri"
+        "modules/umbriel"
       ]
     )
     ++ (myutils.scanPaths ./.);
@@ -76,6 +77,7 @@
   services.gnome.gnome-keyring.enable = false;
   services.oo7.enable = true;
   xdg.portal.config.niri."org.freedesktop.impl.portal.Secret" = lib.mkForce "oo7-portal";
+  xdg.portal.config.umbriel."org.freedesktop.impl.portal.Secret" = lib.mkForce "oo7-portal";
 
   security.pam.services.swaylock.fprintAuth = true;
 
