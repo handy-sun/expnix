@@ -37,10 +37,19 @@ let
     '';
   });
 
+  ## Upstream netcatty still calls the deprecated appimageTools.extractType2
+  ## alias. Re-instantiate its package with the alias mapped to extract; the
+  ## resulting derivation is unchanged and the eval warning goes away.
+  netcattyPackage = pkgs.callPackage (inputs.netcatty.outPath + "/nix/package.nix") {
+    appimageTools = pkgs.appimageTools // {
+      extractType2 = pkgs.appimageTools.extract;
+    };
+  };
+
   ## buildFHSEnv builds via buildCommand, so postInstall is skipped: the wrapper
   ## must go through extraInstallCommands. Pin the store explicitly because
   ## Chromium's autodetection does not know niri and falls back to plaintext.
-  netcattyPkg = inputs.netcatty.packages.${archSystem}.default.overrideAttrs (old: {
+  netcattyPkg = netcattyPackage.overrideAttrs (old: {
     nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.makeWrapper ];
     extraInstallCommands = (old.extraInstallCommands or "") + ''
       wrapProgram $out/bin/netcatty --add-flags --password-store=gnome-libsecret
