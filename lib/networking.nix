@@ -281,6 +281,17 @@ let
       resolveCanonicalNameWithDns = true;
       useCanonicalName = true;
     };
+
+    fer2s = {
+      user = "root";
+      addresses = {
+        zt = {
+          ipv4 = "10.144.9.1";
+        };
+      };
+      resolveCanonicalNameWithDns = true;
+      useCanonicalName = true;
+    };
   };
 
   hostsFileEntries = concatLists (
