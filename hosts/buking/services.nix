@@ -4,7 +4,6 @@
   config,
   inputs,
   myutils,
-  myvars,
   ...
 }:
 let
@@ -13,7 +12,6 @@ let
   # storePathConfig = pkgs.writeText "real-dns-nosniff.json" (
   #   builtins.readFile (inputs.sbtpl + "/substore/real-dns-nosniff.json")
   # );
-  inherit (myvars) archSystem;
   subsSopsFile = myutils.relativeToRoot "secrets/sb-subs.yaml";
   mihomoSubsSopsFile = myutils.relativeToRoot "secrets/mhm-subs.yaml";
   honkSubsSopsFile = myutils.relativeToRoot "secrets/honk-subs.dae";
@@ -48,11 +46,6 @@ in
     };
   };
 
-  environment.etc."dae/config.dae" = {
-    source = inputs.my-dotfiles + "/dae/config-with-singb.dae";
-    mode = "0600";
-  };
-
   environment.etc."honk/honk-config.dae" = {
     source = inputs.my-dotfiles + "/honk-core/honk-config.dae";
     mode = "0600";
@@ -64,12 +57,6 @@ in
       autoStart = false;
       openFirewall = true;
       capSysAdmin = true; # required for KMS/DRM screen capture on Wayland (niri)
-    };
-
-    dae = {
-      enable = false;
-      package = inputs.daeuniverse.packages.${archSystem}.dae-unstable;
-      configFile = "/etc/dae/config.dae";
     };
 
     honk-proxy = {

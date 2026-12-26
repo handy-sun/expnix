@@ -3,7 +3,6 @@
   ...
 }:
 let
-  daeConfig = "/etc/dae/config.dae";
   inherit (lib) mkDefault;
 
   settings = {
@@ -25,15 +24,6 @@ in
       ## Omitting --bind makes iperf3 listen on all available interfaces.
       bind = null;
       openFirewall = true;
-    };
-
-    dae = {
-      enable = mkDefault false;
-      openFirewall = {
-        enable = true;
-        port = 12345;
-      };
-      configFile = mkDefault daeConfig;
     };
 
     ## Local resolver. dnsmasq owns 127.0.0.1:53 and /etc/resolv.conf points at
