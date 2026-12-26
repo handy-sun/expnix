@@ -3,7 +3,6 @@
   myvars,
   myutils,
   pkgs,
-  username,
   ...
 }:
 let
@@ -24,7 +23,6 @@ in
     commonSystemPackages
     ++ (with pkgs; [
       docker
-      zerotierone
       acme-sh
       strace
       sysstat

@@ -59,8 +59,6 @@ in
   };
 
   services = {
-    zerotierone.enable = true;
-
     sunshine = {
       enable = true;
       autoStart = false;

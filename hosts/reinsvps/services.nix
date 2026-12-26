@@ -115,8 +115,6 @@ in
       ];
     };
 
-    zerotierone.enable = true;
-
     sing-box = {
       enable = true;
       settings = {
