@@ -83,6 +83,7 @@ lib.mkIf profileLevel.guiBase {
       kdePackages.okular
 
       peazip
+      meld
       appimage-run
       telegram-desktop
       rustdesk-flutter
