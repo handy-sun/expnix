@@ -88,6 +88,7 @@ systemFunc rec {
     ../overlays/rustdesk.nix
     ../overlays/beszel.nix
     ../overlays/nginx.nix
+    ../overlays/npm-lockfile-fix.nix
     ../hosts/${hostName}
     sopsModule
     home-manager.home-manager

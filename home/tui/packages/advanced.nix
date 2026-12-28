@@ -48,7 +48,6 @@
       yt-dlp
 
       ## dev tools
-      devenv
       tokei
       doxygen
 

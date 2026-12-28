@@ -18,7 +18,17 @@ let
       packageOverrides = f: _p: {
         mcp = f.callPackage "${pkgs.path}/pkgs/development/python-modules/mcp/1.nix" { };
       };
-    }).pkgs;
+    }).pkgs.overrideScope
+      (
+        self: super: {
+          ## fastmcp 3.4.7's parallel test suite is flaky in the build sandbox
+          ## (a different middleware/storage test fails on each run).
+          fastmcp = super.fastmcp.overrideAttrs (old: {
+            doCheck = false;
+            doInstallCheck = false;
+          });
+        }
+      );
 
   rustAnalyzerMcp = pkgs.callPackage (myutils.relativeToRoot "packages/rust-analyzer-mcp.nix") {
     inherit inputs;

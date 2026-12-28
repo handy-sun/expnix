@@ -10,6 +10,8 @@ python3Packages.buildPythonApplication {
   pname = "qt-rules-mcp";
   version = "0.1.0-unstable";
   pyproject = true;
+  ## Local version suffix is intentional; upstream metadata still says 0.1.0.
+  dontCheckPythonMetadata = true;
 
   src = inputs.qt-rules-mcp-src;
 
