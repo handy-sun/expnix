@@ -62,6 +62,18 @@ in
     honk-proxy = {
       enable = true;
       configFile = "/etc/honk/honk-config.dae";
+      ## Kernel 7.4's BPF verifier rejects the eBPF object from the pinned
+      ## honk 2026-10-24 release; PR #488 fixed the packet memmove. Use the
+      ## merge commit (Rust 1.99.1) until daeuniverse's flake metadata advances.
+      package = inputs.daeuniverse.packages.${pkgs.stdenv.hostPlatform.system}.honk.override {
+        version = "unstable-2026-11-12.3fb832b";
+        src = pkgs.fetchFromGitHub {
+          owner = "daeuniverse";
+          repo = "honk";
+          rev = "3fb832b56cb6bdfc20703bf69833b60505960d4c";
+          hash = "sha256-fOlcubNkLmyH52UWZoaABkeObcj76g0RJX0qPHzwK4M=";
+        };
+      };
     };
 
     sing-box = {
