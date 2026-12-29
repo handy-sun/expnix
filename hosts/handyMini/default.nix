@@ -15,6 +15,7 @@ in
       "machines/darwin-base.nix"
       "overlays/darwin-lld.nix"
       "overlays/darwin-gitstatus.nix"
+      "overlays/darwin-wezterm.nix"
       "modules/caddy-webdav"
       "modules/sing-box/darwin.nix"
     ]
