@@ -30,8 +30,14 @@
         ## Keep the original ZeroTier address for buking; future peers use the
         ## same 10.144.x.y addresses inside this /16.
         ipv4 = "10.144.2.9/16";
-        ## No bootstrap peer yet: the self-hosted txsh011 shared node will be
-        ## added here once it exists.
+        ## Community shared nodes for bootstrap/discovery. They only carry
+        ## control traffic when P2P succeeds; chosen from the community monitor
+        ## for high uptime and proximity to Qingdao/Shandong.
+        peers = [
+          "tcp://225284.xyz:11010"
+          "wss://eo.w0m.top:443"
+          "wss://bja-etpbc.teleseon.cn:443"
+        ];
       };
       environmentFiles = [ config.sops.templates."easytier.env".path ];
       extraSettings = {

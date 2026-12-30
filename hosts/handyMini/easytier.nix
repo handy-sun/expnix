@@ -19,6 +19,14 @@ let
     ];
     network_identity.network_name = "handysun";
     flags.dev_name = "easytier0";
+    ## Community shared nodes for bootstrap/discovery. They only carry control
+    ## traffic when P2P succeeds; chosen from the community monitor for high
+    ## uptime and proximity to Qingdao/Shandong.
+    peer = [
+      { uri = "tcp://225284.xyz:11010"; }
+      { uri = "wss://eo.w0m.top:443"; }
+      { uri = "wss://bja-etpbc.teleseon.cn:443"; }
+    ];
   };
 in
 {
