@@ -17,6 +17,7 @@ in
       "overlays/darwin-gitstatus.nix"
       "overlays/darwin-wezterm.nix"
       "overlays/darwin-zig.nix"
+      "hosts/handyMini/easytier.nix"
       "modules/caddy-webdav"
       "modules/sing-box/darwin.nix"
     ]
